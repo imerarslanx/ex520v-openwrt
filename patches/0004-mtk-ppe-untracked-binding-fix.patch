@@ -4,46 +4,16 @@ Date: Sat, 19 Dec 2026 00:00:00 +0000
 Subject: [PATCH] mediatek: backport untracked PPE binding invalidation
 
 Backport OpenWrt PR #27361's 736-07 PPE stale-binding fix to the
-pinned 6.12 patch queue. The PR author reports five days of testing
-on a Filogic MT798x router with Linux 6.12 and the sibling-binding
-fix from stable. Recheck patch application against this exact patch
-stack before relying on it.
-
-Upstream: https://github.com/openwrt/openwrt/pull/27361
+pinned 6.12 patch queue. Mail headers are omitted so OpenWrt's patch
+utility can parse the unified diff.
 ---
+
 diff --git a/target/linux/generic/pending-6.12/736-07-net-ethernet-mtk_eth_soc-invalidate-untracked-PPE-bindings.patch b/target/linux/generic/pending-6.12/736-07-net-ethernet-mtk_eth_soc-invalidate-untracked-PPE-bindings.patch
 new file mode 100644
 index 0000000000..1111111111
 --- /dev/null
 +++ b/target/linux/generic/pending-6.12/736-07-net-ethernet-mtk_eth_soc-invalidate-untracked-PPE-bindings.patch
-@@ -0,0 +113 @@
-+From d11f3840d42b07ced79802a43840d0620081afdd Mon Sep 17 00:00:00 2001
-+From: Brien Oberstein <coderbri@gmail.com>
-+Date: Fri, 4 Dec 2026 09:43:47 -0500
-+Subject: [PATCH] net: ethernet: mtk_eth_soc: invalidate untracked PPE bindings
-+
-+The driver records one hardware slot per flow entry and invalidates only
-+that slot when the flow is destroyed. A slot it has bound and then stops
-+recording stays bound: __mtk_ppe_check_skb() rebinds an entry at a new
-+slot of its bucket by overwriting entry->hash, leaving the old slot
-+bound, and any other path that loses an entry's slot does the same.
-+
-+Such a slot goes on forwarding its direction of the flow in hardware
-+after the flow is torn down and its conntrack entry is gone, so the
-+flow's other direction, reaching the stack, finds no conntrack entry and
-+is rejected. A long-lived UDP flow such as WireGuard never recovers on
-+its own: its own packets keep the stale binding from aging out.
-+
-+Invalidate the slot an entry leaves when it is rebound elsewhere, and
-+when a flow is destroyed, also invalidate every slot of its bucket bound
-+with its tuple that no other entry records. Both check that the slot is
-+still bound with the flow's tuple first, so a slot reused by another
-+flow is left alone. Invalidating an unrecorded binding is safe in any
-+case: the flow's packets reach the stack and the flow is bound again.
-+
-+Link: https://github.com/openwrt/openwrt/pull/26107#issuecomment-7550912590
-+Signed-off-by: Brien Oberstein <coderbri@gmail.com>
-+---
+@@ -0,0 +87 @@
 +--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
 ++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
 +@@ -514,6 +514,61 @@ mtk_flow_entry_match(struct mtk_eth *eth
@@ -130,3 +100,4 @@ index 0000000000..1111111111
 ++
 + 		entry->hash = hash;
 + 		__mtk_foe_entry_commit(ppe, &entry->data, hash);
++
