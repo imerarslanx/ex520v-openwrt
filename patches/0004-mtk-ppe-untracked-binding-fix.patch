@@ -13,7 +13,7 @@ new file mode 100644
 index 0000000000..1111111111
 --- /dev/null
 +++ b/target/linux/generic/pending-6.12/736-07-net-ethernet-mtk_eth_soc-invalidate-untracked-PPE-bindings.patch
-@@ -0,0 +87 @@
+@@ -0,0 +1,87 @@
 +--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
 ++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
 +@@ -514,6 +514,61 @@ mtk_flow_entry_match(struct mtk_eth *eth
