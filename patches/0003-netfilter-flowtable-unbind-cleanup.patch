@@ -15,7 +15,7 @@ new file mode 100644
 index 0000000000..1111111111
 --- /dev/null
 +++ b/target/linux/generic/pending-6.12/930-01-netfilter-flowtable-remove-hardware-flows-before-unbinding.patch
-@@ -0,0 +56 @@
+@@ -0,0 +1,56 @@
 +From: Paul-Louis Charrière <plcharriere@gmail.com>
 +From: Paul-Louis Charrière <plcharriere@gmail.com>
 +Date: Mon, 26 Oct 2026 12:56:51 +0900
