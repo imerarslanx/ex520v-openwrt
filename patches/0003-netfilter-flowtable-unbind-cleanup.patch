@@ -16,7 +16,7 @@ index 0000000000..1111111111
 --- /dev/null
 +++ b/target/linux/generic/pending-6.12/930-01-netfilter-flowtable-remove-hardware-flows-before-unbinding.patch
 @@ -0,0 +56 @@
-+From 20261026035651.40052-1-plcharriere@gmail.com Mon Sep 17 00:00:00 2001
++From: Paul-Louis Charrière <plcharriere@gmail.com>
 +From: Paul-Louis Charrière <plcharriere@gmail.com>
 +Date: Mon, 26 Oct 2026 12:56:51 +0900
 +Subject: [PATCH] netfilter: flowtable: remove hardware flows before unbinding
