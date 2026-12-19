@@ -1,0 +1,74 @@
+From 3b6c4f8e7d9a0123456789abcdef0123456789ab Mon Sep 17 00:00:00 2001
+From: ChatGPT <noreply@openai.com>
+Date: Sat, 19 Dec 2026 00:00:00 +0000
+Subject: [PATCH] netfilter: add flowtable hardware cleanup before unbind
+
+Backport the hardware flow cleanup before FLOW_BLOCK_UNBIND for the
+pinned Linux 6.12 kernel. The patch requeues GC after the initial
+cleanup to catch pending offload work, then flushes delayed GC and
+the offload deletion workqueue.
+
+Upstream discussion: https://lists.openwall.net/netdev/2026/10/26/38
+---
+diff --git a/target/linux/generic/pending-6.12/930-01-netfilter-flowtable-remove-hardware-flows-before-unbinding.patch b/target/linux/generic/pending-6.12/930-01-netfilter-flowtable-remove-hardware-flows-before-unbinding.patch
+new file mode 100644
+index 0000000000..1111111111
+--- /dev/null
++++ b/target/linux/generic/pending-6.12/930-01-netfilter-flowtable-remove-hardware-flows-before-unbinding.patch
+@@ -0,0 +56 @@
++From 20261026035651.40052-1-plcharriere@gmail.com Mon Sep 17 00:00:00 2001
++From: Paul-Louis Charrière <plcharriere@gmail.com>
++Date: Mon, 26 Oct 2026 12:56:51 +0900
++Subject: [PATCH] netfilter: flowtable: remove hardware flows before unbinding
++
++Since commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
++binding"), FLOW_BLOCK_UNBIND is called when the flowtable hooks are
++unregistered, in the commit phase, and nf_flow_table_free() only tears
++the flows down later. Their FLOW_CLS_DESTROY requests then find no
++block callback, so the rules stay in hardware: the flows keep being
++forwarded, and drivers such as mtk_eth_soc and mlx5 keep their entries
++and reject a later flow with the same cookie with -EEXIST.
++
++Remove the flows of the device from the hardware in
++nf_flow_table_offload_setup() before unbinding it, as
++nf_flow_table_indr_cleanup() does for indirect blocks. The GC run that
++nf_flow_table_gc_cleanup() waits for may skip flows with pending offload
++work, or have started before the teardown, so queue the GC work once
++more, wait for it and flush the delete work again. A direct
++nf_flow_table_gc_run() would race with the GC worker. No BIND or
++UNBIND call is added.
++
++Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
++Cc: stable@vger.kernel.org
++Signed-off-by: Paul-Louis Charrière <plcharriere@gmail.com>
++---
++ net/netfilter/nf_flow_table_offload.c | 13 +++++++++++++
++ 1 file changed, 13 insertions(+)
++
++diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
++index 4365859220e..3844a23af5b 100644
++--- a/net/netfilter/nf_flow_table_offload.c
+++++ b/net/netfilter/nf_flow_table_offload.c
++@@ -1279,6 +1279,19 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
++ 	if (!nf_flowtable_hw_offload(flowtable))
++ 		return nf_flow_offload_xdp_setup(flowtable, dev, cmd);
++ 
+++	/* Hardware rules are deleted through the block callbacks, so delete
+++	 * the rules of this device's flows before unbinding it.  Run the GC
+++	 * twice: the first run may skip flows with pending offload work, or
+++	 * have started before the teardown.
+++	 */
+++	if (cmd == FLOW_BLOCK_UNBIND) {
+++		nf_flow_table_gc_cleanup(flowtable, dev);
+++		mod_delayed_work(system_power_efficient_wq,
+++				 &flowtable->gc_work, 0);
+++		flush_delayed_work(&flowtable->gc_work);
+++		flush_workqueue(nf_flow_offload_del_wq);
+++	}
+++
++ 	if (dev->netdev_ops->ndo_setup_tc)
++ 		err = nf_flow_table_offload_cmd(&bo, flowtable, dev, cmd,
++ 						&extack);
++
++-- 
++2.39.5
