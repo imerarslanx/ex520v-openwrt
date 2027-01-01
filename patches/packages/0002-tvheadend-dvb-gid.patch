@@ -17,7 +17,7 @@ diff --git a/Makefile b/Makefile
 +  USERID:=tvheadend:dvb=49
    URL:=https://tvheadend.org
    MAINTAINER:=Marius Dinu <m95d+git@psihoexpert.ro>
-@@ -39,4 +39,5 @@ define Package/tvheadend
+@@ -40,3 +40,4 @@ define Package/tvheadend
    MAINTAINER:=Marius Dinu <m95d+git@psihoexpert.ro>
    DEPENDS:= \
 +	dvb-support \
