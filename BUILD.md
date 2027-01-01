@@ -8,6 +8,7 @@
 | Linux kernel 6.18 (OpenWrt MediaTek hedefi seçer) | OpenWrt kaynak ağacı |
 | Paket feed'leri (sabit commit'ler) | `config/feeds.conf` |
 | Cihaz desteği | `patches/0001-mediatek-filogic-add-TP-Link-EX520v-support.patch` |
+| Sabitlenmiş packages feed'i için tekil uyumluluk düzeltmesi | `patches/packages/0001-sane-backends-scanner-gid.patch` |
 | Derleme ayarları | `config/ex520v.diffconfig` |
 | İlk açılış ayarları ve deneme modu | `files/` |
 
@@ -79,7 +80,8 @@ cd ex520v-openwrt
 1. OpenWrt'yi `openwrt/` klasörüne klonlar, `main` dalını fetch eder ve sabit commit'e geçer.
 2. `patches/` altındaki patch'i uygular.
 3. Paket feed'lerini indirir ve kurar.
-4. `config/ex520v.diffconfig`'ten `.config` üretir.
+4. Sabitlenmiş `packages` feed'indeki `sane-backends` için gerekli tekil scanner GID düzeltmesini uygular. Feed commit'i değiştirilmez; patch uygulanamazsa derleme durur.
+5. `config/ex520v.diffconfig`'ten `.config` üretir.
 5. `files/` klasörünü imaja ekler.
 6. Kaynakları indirir ve derler.
 
