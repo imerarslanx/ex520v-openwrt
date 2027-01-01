@@ -4,11 +4,16 @@
 
 | Bileşen | Dosya |
 |---|---|
-| OpenWrt 25.12 (sabit commit) | `build.sh` içinde `OPENWRT_COMMIT` |
+| OpenWrt main (2027-01-01 tarihli sabit commit) | `build.sh` içinde `OPENWRT_COMMIT` |
+| Linux kernel 6.18 (OpenWrt MediaTek hedefi seçer) | OpenWrt kaynak ağacı |
 | Paket feed'leri (sabit commit'ler) | `config/feeds.conf` |
 | Cihaz desteği | `patches/0001-mediatek-filogic-add-TP-Link-EX520v-support.patch` |
 | Derleme ayarları | `config/ex520v.diffconfig` |
 | İlk açılış ayarları ve deneme modu | `files/` |
+
+OpenWrt `main` geliştirme dalıdır; kararlı sürüm değildir. Kaynak commit'i sabit
+olduğu için bu yapılandırma aynı commit'i yeniden derler. MediaTek hedefinin
+`KERNEL_PATCHVER` ayarı kernel sürümünü seçer (bu commit'te 6.18).
 
 Depoda hazır binary yoktur. Wi-Fi firmware'i gibi binary parçalar, resmi
 OpenWrt imajlarının da kullandığı OpenWrt paketlerinden gelir.
@@ -71,7 +76,7 @@ cd ex520v-openwrt
 
 `build.sh` şu adımları uygular:
 
-1. OpenWrt'yi `openwrt/` klasörüne klonlar ve sabit commit'e geçer.
+1. OpenWrt'yi `openwrt/` klasörüne klonlar, `main` dalını fetch eder ve sabit commit'e geçer.
 2. `patches/` altındaki patch'i uygular.
 3. Paket feed'lerini indirir ve kurar.
 4. `config/ex520v.diffconfig`'ten `.config` üretir.
@@ -111,6 +116,10 @@ inceleyebilirsiniz.
 - İlk açılış ayarlarını değiştirmek için `files/etc/uci-defaults/` altındaki
   betikleri düzenleyin. `files/` altındaki her dosya imaja girer. Kendi Wi-Fi
   parolanızı ya da PPPoE bilginizi buraya koymayın.
-- OpenWrt'yi güncellemek için `build.sh` içindeki `OPENWRT_COMMIT` değerini ve
-  `config/feeds.conf` içindeki commit'leri aynı kararlı dalın yeni
-  commit'leriyle değiştirin. Patch uygulanmazsa yeni tabana göre düzenleyin.
+- OpenWrt tabanını güncellemek için `build.sh` içindeki `OPENWRT_COMMIT`
+  değerini hedef commit'e sabitleyin. `config/feeds.conf` ayrı pinlenmiştir;
+  ilk uyumluluk testinde feed commit'lerini değiştirmeyin. Derleme feed
+  uyumsuzluğu gösterirse onları ayrıca değerlendirin.
+- OpenWrt tabanı değiştiğinde cihaz patch'inin yeni kaynakta uygulanabildiğini
+  ve DTS/derleme kontrollerini doğrulayın. Patch hatası `build.sh` işlemini
+  durdurur; hatayı atlayarak devam etmeyin.
