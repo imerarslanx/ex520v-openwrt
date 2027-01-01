@@ -1,0 +1,35 @@
+From 05dc1768cbe3221af8c448c783ddfc58f2b95564 Mon Sep 17 00:00:00 2001
+From: OpenWrt packages maintainers
+Date: Sun, 27 Sep 2026 19:24:38 +0000
+Subject: [PATCH] sane-backends: align scanner group with OpenWrt
+
+Backport the upstream packages fix for the scanner group ID collision.
+The core OpenWrt scanner-support package allocates scanner as GID 47;
+make sane-daemon depend on that package and use the same fixed GID.
+
+Upstream: 05dc1768cbe3221af8c448c783ddfc58f2b95564
+---
+ Makefile | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 0000000..0000000 100644
+--- a/Makefile
++++ b/Makefile
+@@ -13,7 +13,7 @@
+ PKG_NAME:=sane-backends
+ PKG_VERSION:=1.4.0
+-PKG_RELEASE:=1
++PKG_RELEASE:=2
+@@ -127,9 +127,9 @@ define Package/sane-daemon
+ $(call Package/sane-backends/Default)
+   SECTION:=utils
+   CATEGORY:=Utilities
+-  DEPENDS:=+libsane
++  DEPENDS:=scanner-support +libsane
+   TITLE+= (network daemon)
+-  USERID:=saned:scanner
++  USERID:=saned:scanner=47
+ endef
+--
+2.43.0
