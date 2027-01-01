@@ -122,13 +122,20 @@ reboot
 
 ## OpenWrt sürümü
 
-İmajlar OpenWrt 25.12 (kernel 6.12) ile derlenir. 25.12, OpenWrt'nin en
-güncel kararlı sürüm serisidir. Taban olarak `openwrt-25.12` dalının 25 Eylül
-2026 tarihli `44b73b7` commit'i kullanılır. Bu commit, v25.12.5'ten sonra dala
-eklenen düzeltmeleri de içerir.
+İmajlar OpenWrt `main` dalının 1 Ocak 2027 tarihli
+`7ecfc32fa17dc956de4b4b617a49c2c08bfd9c81` commit'i üzerinden derlenir.
+MediaTek hedefi Linux 6.18 kullanır; bu tarihli OpenWrt snapshot'ında kernel
+6.18.71'dir.
 
-OpenWrt kararlı dala yeni özellik eklemez, yalnızca hata ve güvenlik
-düzeltmelerini alır. Kararlılık ve güvenlik açısından en doğru seçim bu daldır.
+`main` geliştirme dalıdır, kararlı sürüm değildir. Bu tabana geçiş MT7981B
+için upstream MediaTek ve kernel düzeltmelerini içerir; ancak kararlı dala göre
+regresyon riski daha yüksektir. Cihaza özel EX520v desteği bu depodaki patch
+olarak kalır ve seçilen OpenWrt commit'ine göre uygulanır.
+
+Paket feed'leri OpenWrt kaynağından ayrı olarak
+`config/feeds.conf` içinde sabitlenmiştir. OpenWrt commit'ini değiştirmek
+feed'leri otomatik güncellemez; ilk uyumluluk denemesinde feed pinleri
+korunmuştur.
 
 ## Güven ve doğrulama
 
