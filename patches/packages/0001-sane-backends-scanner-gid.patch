@@ -16,12 +16,12 @@ diff --git a/Makefile b/Makefile
 index 0000000..0000000 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -13,7 +13,7 @@
+@@ -11,3 +11,3 @@
  PKG_NAME:=sane-backends
  PKG_VERSION:=1.4.0
 -PKG_RELEASE:=1
 +PKG_RELEASE:=2
-@@ -127,9 +127,9 @@ define Package/sane-daemon
+@@ -127,8 +127,8 @@ define Package/sane-daemon
  $(call Package/sane-backends/Default)
    SECTION:=utils
    CATEGORY:=Utilities
