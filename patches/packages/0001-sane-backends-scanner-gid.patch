@@ -21,7 +21,7 @@ index 0000000..0000000 100644
  PKG_VERSION:=1.4.0
 -PKG_RELEASE:=1
 +PKG_RELEASE:=2
-@@ -127,8 +127,8 @@ define Package/sane-daemon
+@@ -126,8 +126,8 @@ define Package/sane-daemon
  $(call Package/sane-backends/Default)
    SECTION:=utils
    CATEGORY:=Utilities
