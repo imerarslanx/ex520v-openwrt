@@ -24,7 +24,9 @@ index fac81e7d69..67c0e2559b 100644
  tplink,ex820v|\
 +tplink,ex520v|\
  tplink,re6000xd|\
- wavlink,wl-wn536ax6-a)diff --git a/target/linux/mediatek/dts/mt7981b-tplink-ex520v.dts b/target/linux/mediatek/dts/mt7981b-tplink-ex520v.dts
+ wavlink,wl-wn536ax6-a)
+ 	ubootenv_add_mtd "u-boot-env" "0x0" "0x20000" "0x20000" "1"
+diff --git a/target/linux/mediatek/dts/mt7981b-tplink-ex520v.dts b/target/linux/mediatek/dts/mt7981b-tplink-ex520v.dts
 new file mode 100644
 index 0000000000..34fe6256f8
 --- /dev/null
@@ -365,7 +367,10 @@ index f04b5673e2..a8d50e632b 100644
 +	ucidef_set_led_netdev "lan3" "LAN3" "green:lan-3" "lan3" "link tx rx"
 +	ucidef_set_led_usbport "usb" "USB" "green:usb" "usb1-port1" "usb2-port1"
 +	;;
- tplink,fr365-v1)diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+ tplink,fr365-v1)
+ 	ucidef_set_led_netdev "port2-green-act" "port-2" "green:port2_act" "port2" "link tx rx"
+ 	ucidef_set_led_netdev "port1-green-act" "port-1" "green:sfp" "port1" "link tx rx"
+diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
 index b60e3062dd..0d7a238f97 100644
 --- a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
 +++ b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
@@ -413,7 +418,10 @@ index 730d674f62..ae31175461 100644
 +		[ "$PHYNBR" = "0" ] && macaddr_add $addr 6 > /sys${DEVPATH}/macaddress
 +		[ "$PHYNBR" = "1" ] && macaddr_add $addr 7 > /sys${DEVPATH}/macaddress
 +		;;
- 	tplink,fr365-v1)diff --git a/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part b/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
+ 	tplink,fr365-v1)
+ 		addr=$(strings /dev/mtd11 | grep 'option macaddr' | awk -F"'" '{print $2}')
+ 		[ "$PHYNBR" = "0" ] && echo $addr > /sys${DEVPATH}/macaddress
+diff --git a/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part b/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
 index acb8e6b4d1..7e1eaa58a8 100644
 --- a/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
 +++ b/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
@@ -435,7 +443,10 @@ index f7cbd40a65..e7ca08e8ab 100644
  	tplink,be450|\
 +	tplink,ex520v|\
  	tplink,ex820v|\
- 	tplink,re6000xd)diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
+ 	tplink,re6000xd)
+ 		CI_UBIPART="ubi0"
+ 		nand_do_upgrade "$1"
+diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
 index 1696036692..117ef6da7a 100644
 --- a/target/linux/mediatek/image/filogic.mk
 +++ b/target/linux/mediatek/image/filogic.mk
