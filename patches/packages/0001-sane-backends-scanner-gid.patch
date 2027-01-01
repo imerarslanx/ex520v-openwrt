@@ -4,7 +4,7 @@ diff --git a/Makefile b/Makefile
 @@ -13 +13 @@
 -PKG_RELEASE:=1
 +PKG_RELEASE:=2
-@@ -126,8 +126,8 @@ define Package/sane-daemon
+@@ -126,7 +126,7 @@ define Package/sane-daemon
  $(call Package/sane-backends/Default)
    SECTION:=utils
    CATEGORY:=Utilities
