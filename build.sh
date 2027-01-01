@@ -29,6 +29,8 @@ cp "$TOP/config/feeds.conf" feeds.conf
 # combination. Keep the packages feed pin unchanged.
 git apply --check --directory=feeds/packages/utils/sane-backends "$TOP/patches/packages/0001-sane-backends-scanner-gid.patch"
 git apply --directory=feeds/packages/utils/sane-backends "$TOP/patches/packages/0001-sane-backends-scanner-gid.patch"
+git apply --check --directory=feeds/packages/multimedia/tvheadend "$TOP/patches/packages/0002-tvheadend-dvb-gid.patch"
+git apply --directory=feeds/packages/multimedia/tvheadend "$TOP/patches/packages/0002-tvheadend-dvb-gid.patch"
 
 cp "$TOP/config/ex520v.diffconfig" .config
 make defconfig
