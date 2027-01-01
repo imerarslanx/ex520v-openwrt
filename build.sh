@@ -25,6 +25,11 @@ cp "$TOP/config/feeds.conf" feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
+# Backport the single upstream feed fix needed by this pinned OpenWrt/packages
+# combination. Keep the packages feed pin unchanged.
+git apply --check --directory=feeds/packages/utils/sane-backends "$TOP/patches/packages/0001-sane-backends-scanner-gid.patch"
+git apply --directory=feeds/packages/utils/sane-backends "$TOP/patches/packages/0001-sane-backends-scanner-gid.patch"
+
 cp "$TOP/config/ex520v.diffconfig" .config
 make defconfig
 
