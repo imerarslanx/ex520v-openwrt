@@ -20,7 +20,7 @@ diff --git a/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic b/pa
 index fac81e7d69..67c0e2559b 100644
 --- a/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
 +++ b/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
-@@ -154,3 +154,4 @@
+@@ -154,4 +154,5 @@
  tplink,ex820v|\
 +tplink,ex520v|\
  tplink,re6000xd|\
@@ -359,7 +359,7 @@ diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds b/targ
 index f04b5673e2..a8d50e632b 100644
 --- a/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds
 +++ b/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds
-@@ -426,1 +426,8 @@
+@@ -426,3 +426,10 @@
 +tplink,ex520v)
 +	ucidef_set_led_netdev "wan" "WAN" "green:wan" "eth1" "link tx rx"
 +	ucidef_set_led_netdev "lan1" "LAN1" "green:lan-1" "lan1" "link tx rx"
@@ -412,7 +412,7 @@ diff --git a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11
 index 730d674f62..ae31175461 100644
 --- a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
 +++ b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
-@@ -324,1 +324,7 @@
+@@ -324,3 +324,8 @@
 +	tplink,ex520v)
 +		addr=$(get_mac_binary "/tmp/misc_ro/0x0038F1E0" 0)
 +		[ "$PHYNBR" = "0" ] && macaddr_add $addr 6 > /sys${DEVPATH}/macaddress
@@ -439,7 +439,7 @@ diff --git a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh b/
 index f7cbd40a65..e7ca08e8ab 100644
 --- a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
 +++ b/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
-@@ -359,3 +359,4 @@
+@@ -359,5 +359,6 @@
  	tplink,be450|\
 +	tplink,ex520v|\
  	tplink,ex820v|\
