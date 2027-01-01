@@ -10,16 +10,16 @@ diff --git a/Makefile b/Makefile
  
  PKG_SOURCE_PROTO:=git
  PKG_SOURCE_URL:=https://github.com/tvheadend/tvheadend
-@@ -34,10 +34,11 @@ define Package/tvheadend
-   CATEGORY:=Multimedia
+@@ -36,4 +36,4 @@ define Package/tvheadend
    TITLE:=TV streaming server
    MENU:=1
 -  USERID:=tvheadend:dvb
 +  USERID:=tvheadend:dvb=49
    URL:=https://tvheadend.org
    MAINTAINER:=Marius Dinu <m95d+git@psihoexpert.ro>
+@@ -40,3 +40,4 @@ define Package/tvheadend
+   MAINTAINER:=Marius Dinu <m95d+git@psihoexpert.ro>
    DEPENDS:= \
 +	dvb-support \
  	+librt \
  	+libffi \
- 	+libopenssl \
